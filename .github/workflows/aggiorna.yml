@@ -1,0 +1,52 @@
+name: Aggiorna l'app dal sito
+# Dopo la copia banca sete -> sito (ogni ora 9-18 ora di Roma, minuto 13) riscarica la pagina
+# del configuratore, ricostruisce l'app e la ripubblica SOLO se qualcosa è cambiato.
+on:
+  schedule:
+    - cron: '28 7-17 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: aggiorna
+  cancel-in-progress: false
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Strumenti
+        run: |
+          pip install -q pillow
+          mkdir -p /tmp/tools && cd /tmp/tools && npm init -y >/dev/null && npm i -s esbuild >/dev/null
+      - name: Scarica la pagina live
+        run: |
+          set -e
+          mkdir -p /tmp/raw/files /tmp/tmpc
+          UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
+          curl -sS -L --compressed -A "$UA" -o /tmp/raw/page.html -w '%{http_code} %{size_download}\n' https://silkngrit.com/pages/crea-il-tuo-pantalone
+          grep -q 'cfg-data' /tmp/raw/page.html
+          python strumenti/crawler.py /tmp/raw /tmp/tmpc | tail -3
+          python strumenti/fonts_crawler.py /tmp/raw | tail -1
+      - name: Ricostruisci
+        run: ESBUILD=/tmp/tools/node_modules/.bin/esbuild python strumenti/build.py /tmp/raw /tmp/out
+      - name: Pubblica se cambiato
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -e
+          NEW=$(python -c "import json;print(json.load(open('/tmp/out/version.json'))['version'].split('-')[1])")
+          OLD=$(python -c "import json;print(json.load(open('version.json'))['version'].split('-')[1])")
+          echo "attuale $OLD nuova $NEW"
+          if [ "$NEW" = "$OLD" ]; then echo "Nessuna modifica"; exit 0; fi
+          rm -rf a fonts icons
+          cp -r /tmp/out/. .
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898333+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -qm "App aggiornata dal sito ($(python -c "import json;print(json.load(open('version.json'))['version'])"))"
+          git push origin HEAD:main
+          gh workflow run pages.yml --ref main

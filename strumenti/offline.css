@@ -1,0 +1,29 @@
+/* Versione offline: solo visualizzazione */
+html, body { margin: 0; background: #0b0907; }
+html .cfg-avviso, html .cfg__back { display: none !important; }
+.off-update { position: fixed; left: 50%; top: calc(14px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 1000;
+  display: flex; align-items: center; gap: 14px; padding: 10px 10px 10px 18px; border-radius: 99px;
+  background: rgba(20,17,13,.94); border: 1px solid rgba(247,243,222,.18); color: #f7f3de; box-shadow: 0 10px 30px rgba(0,0,0,.45);
+  font: 500 13px/1.2 Archivo, system-ui, sans-serif; white-space: nowrap; }
+.off-update[hidden] { display: none; }
+.off-update button { border: 0; border-radius: 99px; padding: 9px 16px; background: #f0ead2; color: #181511; cursor: pointer;
+  font: 600 11px/1 Archivo, sans-serif; letter-spacing: .14em; text-transform: uppercase; }
+/* "Inquadra la seta": niente istruzioni per Shopify nell'app offline */
+html .sng-crop__help, html .sng-crop__code, html .sng-crop [data-copy] { display: none !important; }
+/* iPad vecchi (Safari < 15): niente aspect-ratio -> riquadri delle sete e dei denim con altezza da padding */
+@supports not (aspect-ratio: 1) {
+  html .silk__chip { height: 0 !important; padding-bottom: 75%; }
+}
+/* Anteprima "Invia il tuo pantalone": i tasti di invio si vedono ma non inviano */
+html .cfg-share__hint.off-demo { color: #dcc07c; }
+/* Pulsante "Banca sete" (solo app) */
+.off-banca { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 990;
+  padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(247,243,222,.22); background: rgba(20,17,13,.7); color: #f0ead2;
+  font: 600 10px/1 Archivo, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.off-banca__note { position: fixed; left: 50%; top: calc(46px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 990;
+  padding: 7px 12px; border-radius: 10px; background: rgba(20,17,13,.94); color: #dcc07c; font: 500 12px/1.2 Archivo, sans-serif; white-space: nowrap; }
+.off-banca__note[hidden] { display: none; }
+@media (max-width: 899px) {
+  .off-banca { left: auto; right: 12px; transform: none; padding: 6px 11px; font-size: 9px; }
+  .off-banca__note { left: auto; right: 12px; transform: none; }
+}
