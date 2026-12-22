@@ -3,7 +3,7 @@ name: Aggiorna l'app dal sito
 # del configuratore, ricostruisce l'app e la ripubblica SOLO se qualcosa è cambiato.
 on:
   schedule:
-    - cron: '28 7-17 * * *'
+    - cron: '40 7-17 * * *'
   workflow_dispatch:
 permissions:
   contents: write
