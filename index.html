@@ -700,7 +700,7 @@ html .cfg-share__hint.off-demo { color: #dcc07c; }
 </head>
 <body class="gradient sng-offline">
 <main id="MainContent" class="content-for-layout" role="main">
-      <section id="shopify-section-template--33186276606297__configuratore" class="shopify-section sngx-configuratore"><link href="sng-cfg.css" rel="stylesheet" type="text/css" media="all" />
+      <section id="shopify-section-template--33584657563993__configuratore" class="shopify-section sngx-configuratore"><link href="sng-cfg.css" rel="stylesheet" type="text/css" media="all" />
 <style>
   .cfg[hidden] { display: none !important; }
   /* freccetta per tornare alla pagina di prima, come quella di "< Collections" ma senza scritta */
@@ -1061,6 +1061,49 @@ html .cfg-share__hint.off-demo { color: #dcc07c; }
     .cfg-avviso__k::before { width: 6px; height: 6px; }
   }
 </style>
+<style>
+  @media (pointer: coarse) {
+    .tone__track { touch-action: none; padding-top: 10px; margin-top: -10px; cursor: pointer; }
+    .tone input[type=range] { pointer-events: none; }
+    .tone input[type=range]::-webkit-slider-thumb { transition: transform .15s ease; }
+    .tone__track.is-dragging input[type=range]::-webkit-slider-thumb { transform: scale(1.2); }
+  }
+  /* 17/11: sotto il cursore restano solo le tacche, senza i nomi delle tonalità (il nome si legge già nella scheda 01 Denim) */
+  .tone__stop { font-size: 0 !important; }
+  /* 18/11 — Telefono: la tenda con le scelte è più bassa, così il pantalone ha più spazio.
+     Fase 1: meno vuoto sotto la tonalità e "Scegli la seta" un po' più piccolo.
+     Fase 2: "Ricami" con la seta scelta come sfondo (come "Scegli la seta") e la frase di Instagram al suo fianco, a sinistra.
+     Fase 3: meno vuoto sopra e sotto i cerchietti dei colori, tasto Salva un po' più basso. */
+  .cfg__ig { display: none; }
+  @media (max-width: 899px) {
+    .cfg__sheet .cfg__nav { padding: 4px 2px 0; }
+    .cfg__next { min-height: 36px; padding: 0 14px; }
+    .cfg__sheet[data-step="denim"] .side--fam { height: 56px; padding-top: 4px; }
+    .cfg__sheet[data-step="denim"] .side--shade { height: 34px; padding-top: 2px; padding-bottom: 0; }
+    .cfg__sheet[data-step="denim"] .tone__track { padding-bottom: 10px; }
+    .cfg__sheet[data-step="denim"] .tone__stops { top: 12px; }
+    .cfg__sheet[data-step="denim"] .tone__stop::before { height: 4px; }
+    .cfg__sheet .side--ins { height: 74px; padding-top: 2px; padding-bottom: 0; }
+    .cfg__sheet .side--ins .side__note--short { display: none; }
+    .cfg__sheet[data-step="ins"] .cfg__ig { display: block; flex: 1 1 auto; min-width: 0; margin: 0; padding-left: 8px; font-size: 11px; line-height: 1.3; color: var(--muted); }
+    .cfg__ig a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+    .cfg__next[data-for="ins"] { flex: none; margin-left: 0; color: #fff8e6; border-color: rgba(247,243,222,.55); text-shadow: 0 1px 6px rgba(0,0,0,.7);
+      background: linear-gradient(180deg, rgba(10,8,6,.18), rgba(10,8,6,.5)), var(--silk, none) center / cover, #3b4a66; }
+    .cfg__sheet .side--emb { height: auto !important; padding-top: 8px; padding-bottom: 0; }
+    .cfg__sheet .side--emb .emb { gap: 4px; }
+    .cfg__sheet .side--emb .emb__palette { padding-top: 4px; padding-bottom: 4px; }
+    .cfg__sheet .side--emb .emb__reset { margin-top: -1px; min-height: 14px; }
+    .cfg__sheet .side--emb .emb__reset[hidden] { display: block; visibility: hidden; }
+    .cfg-send { min-height: 44px; padding-top: 5px; padding-bottom: 5px; }
+  }
+  /* "Ricami" anche sul computer con la seta come sfondo */
+  @media (min-width: 900px) {
+    .cfg__next[data-for="ins"]:not(:disabled) { color: #fff8e6; border-color: rgba(247,243,222,.55);
+      background: linear-gradient(180deg, rgba(10,8,6,.18), rgba(10,8,6,.5)), var(--silk, none) center / cover, #3b4a66; text-shadow: 0 1px 6px rgba(0,0,0,.7); }
+  }
+  /* 17/11: nomi delle sete nascosti per ora, finché non sono tutti giusti. Per rimetterli basta togliere questa riga. */
+  .silk__name { display: none !important; }
+</style>
 
 <main class="cfg">
   <header class="cfg__head">
@@ -1160,7 +1203,8 @@ html .cfg-share__hint.off-demo { color: #dcc07c; }
     <button class="cfg__prev" type="button" data-for="ins" data-prev="denim"><span aria-hidden="true">&larr;</span> Fase precedente</button>
     <button class="cfg__prev" type="button" data-for="emb" data-prev="ins"><span aria-hidden="true">&larr;</span> Fase precedente</button>
     <button class="cfg__next" type="button" data-for="denim" data-next="ins" disabled><span class="cfg__next-wait">Scegli il denim</span><span class="cfg__next-go">Scegli la seta</span><span class="cfg__next-arrow" aria-hidden="true">&rarr;</span></button>
-    <button class="cfg__next" type="button" data-for="ins" data-next="emb"><span class="cfg__next-go">Fase successiva</span><span class="cfg__next-arrow" aria-hidden="true">&rarr;</span></button>
+    <p class="cfg__ig">Puoi sceglierla anche dal vivo: scrivici su Instagram.</p>
+    <button class="cfg__next" type="button" data-for="ins" data-next="emb"><span class="cfg__next-go">Ricami</span><span class="cfg__next-arrow" aria-hidden="true">&rarr;</span></button>
     <button class="cfg-send" type="button" data-for="emb" data-cfg-save><span class="cfg-send__t">Invia il tuo pantalone</span><span class="cfg-send__s">per iniziare la creazione</span><svg class="cfg-send__ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M17.5 2.5 8.6 11.4M17.5 2.5l-5.6 15-3.3-6.1-6.1-3.3z"/></svg></button>
   </div>
 
@@ -1234,29 +1278,51 @@ html .cfg-share__hint.off-demo { color: #dcc07c; }
                  "bands": { "map": "a/sng-cfg-davanti-azzurro-sin-bande.png", "pxCm": 14.185, "list": [] } }
   },
   "silks": [
-    { "c1": "#d0619a", "c2": "#f0a8cf", "code": "SG-1", "name": "Jacquard fucsia a fogliami", "type": "Jacquard", "color": "Magenta", "pants": 9, "order": 1, "photo": "a/sng-seta-sg1.jpg", "crop": "" },
+    { "c1": "#d0619a", "c2": "#f0a8cf", "code": "SG-1", "name": "Jacquard fucsia a fogliami", "type": "Jacquard", "color": "Magenta", "pants": 9, "order": 1, "photo": "a/sng-seta-sg1_5070cdd7-08b8-4b5f-b28c-64d48d1b92ad.jpg", "crop": "" },
     { "c1": "#6f93b0", "c2": "#d4c9b8", "code": "SG-10", "name": "Damasco azzurro e beige", "type": null, "color": "Azzurro polvere", "pants": 3, "order": 10, "photo": "a/sng-seta-8766.jpg", "crop": "" },
     { "c1": "#4f6b8f", "c2": "#c9b98a", "code": "SG-11", "name": "Cachemire blu su fondo chiaro", "type": null, "color": "Avio", "pants": 1, "order": 11, "photo": "a/sng-seta-8767.jpg", "crop": "" },
-    { "c1": "#4a3a34", "c2": "#c9a6a0", "code": "SG-13", "name": "Astratto marrone scuro e rosa", "type": null, "color": "Caffè", "pants": 3, "order": 13, "photo": "a/sng-seta-8772.jpg", "crop": "" },
-    { "c1": "#d9c27a", "c2": "#8f9a95", "code": "SG-14", "name": "Nero con foglie e animali dorati", "type": null, "color": "Nero", "pants": 2, "order": 14, "photo": "a/sng-seta-8773.jpg", "crop": "" },
-    { "c1": "#c0553f", "c2": "#efd9c4", "code": "SG-15", "name": "Acquerello pesca e ruggine", "type": null, "color": "Pesca", "pants": 1, "order": 15, "photo": "a/sng-seta-8774.jpg", "crop": "" },
+    { "c1": "#4a3a34", "c2": "#c9a6a0", "code": "SG-13", "name": "Astratto marrone scuro e rosa", "type": null, "color": "Caffè", "pants": 1, "order": 13, "photo": "a/sng-seta-8772.jpg", "crop": "" },
+    { "c1": "#d9c27a", "c2": "#8f9a95", "code": "SG-14", "name": "Nero con foglie e animali dorati", "type": null, "color": "Nero", "pants": 1, "order": 14, "photo": "a/sng-seta-8773.jpg", "crop": "" },
     { "c1": "#2f5fb8", "c2": "#c9ab6a", "code": "SG-16", "name": "Damasco blu elettrico e oro", "type": null, "color": "Blu cobalto", "pants": 1, "order": 16, "photo": "a/sng-seta-8775.jpg", "crop": "" },
     { "c1": "#7a6656", "c2": "#e6dccd", "code": "SG-17", "name": "Greca tortora e panna", "type": null, "color": "Tortora", "pants": 4, "order": 17, "photo": "a/sng-seta-8776.jpg", "crop": "" },
-    { "c1": "#3a3a40", "c2": "#d8d0c4", "code": "SG-18", "name": "Tigrato grigio e nero", "type": null, "color": "Grigio antracite", "pants": 2, "order": 18, "photo": "a/sng-seta-8777.jpg", "crop": "" },
-    { "c1": "#e14f98", "c2": "#f0a8cf", "code": "SG-19", "name": "Jacquard fucsia a fogliami (scuro)", "type": "Jacquard", "color": "Fucsia", "pants": 4, "order": 19, "photo": "a/sng-seta-8770.jpg", "crop": "" },
+    { "c1": "#3a3a40", "c2": "#d8d0c4", "code": "SG-18", "name": "Tigrato grigio e nero", "type": null, "color": "Grigio antracite", "pants": 1, "order": 18, "photo": "a/sng-seta-8777.jpg", "crop": "" },
+    { "c1": "#e14f98", "c2": "#f0a8cf", "code": "SG-19", "name": "Jacquard fucsia a fogliami (scuro)", "type": "Jacquard", "color": "Fucsia", "pants": 4, "order": 19, "photo": "a/sng-seta-sg19.jpg", "crop": "" },
     { "c1": "#e8892e", "c2": "#e8c28a", "code": "SG-20", "name": "Jacquard arancio a fogliami", "type": "Jacquard", "color": "Arancio", "pants": 7, "order": 20, "photo": "a/sng-seta-8771.jpg", "crop": "" },
-    { "c1": "#2f8a3c", "c2": "#8fbf5a", "code": "SG-21", "name": "Damasco verde smeraldo", "type": null, "color": "Verde smeraldo", "pants": 2, "order": 21, "photo": "a/sng-seta-damasco-verde.jpg", "crop": "" },
-    { "c1": "#a8531f", "c2": "#e8c27a", "code": "SG-22", "name": "Farfalle su verde salvia", "type": null, "color": "Verde salvia", "pants": 3, "order": 22, "photo": "a/sng-seta-farfalle-salvia.jpg", "crop": "" },
+    { "c1": "#2f8a3c", "c2": "#8fbf5a", "code": "SG-21", "name": "Damasco verde smeraldo", "type": null, "color": "Verde smeraldo", "pants": 1, "order": 21, "photo": "a/sng-seta-damasco-verde.jpg", "crop": "" },
+    { "c1": "#a8531f", "c2": "#e8c27a", "code": "SG-22", "name": "Farfalle su verde salvia", "type": null, "color": "Verde salvia", "pants": 2, "order": 22, "photo": "a/sng-seta-farfalle-salvia.jpg", "crop": "" },
     { "c1": "#8a5a6e", "c2": "#e6c9bf", "code": "SG-23", "name": "Damasco rosa antico e malva", "type": null, "color": "Rosa antico", "pants": 2, "order": 23, "photo": "a/sng-seta-damasco-rosa-antico.jpg", "crop": "" },
     { "c1": "#2a7f8c", "c2": "#e2d6bc", "code": "SG-24", "name": "Damasco ottanio con uccelli", "type": null, "color": "Petrolio", "pants": 4, "order": 24, "photo": "a/sng-seta-damasco-ottanio-uccelli.jpg", "crop": "" },
-    { "c1": "#d9d4cc", "c2": "#2e4f7a", "code": "SG-25", "name": "Jacquard blu a fogliami", "type": "Jacquard", "color": "Blu navy", "pants": null, "order": 25, "photo": "a/sng-seta-jacquard-blu.jpg", "crop": "" },
-    { "c1": "#a9d0dc", "c2": "#3f7f9a", "code": "SG-26", "name": "Jacquard azzurro a fogliami", "type": "Jacquard", "color": "Azzurro cielo", "pants": null, "order": 26, "photo": "a/sng-seta-jacquard-azzurro.jpg", "crop": "" },
+    { "c1": "#d9d4cc", "c2": "#2e4f7a", "code": "SG-25", "name": "Jacquard blu a fogliami", "type": "Jacquard", "color": "Blu navy", "pants": 6, "order": 25, "photo": "a/sng-seta-sg25.jpg", "crop": "" },
+    { "c1": "#a9d0dc", "c2": "#3f7f9a", "code": "SG-26", "name": "Jacquard azzurro a fogliami", "type": "Jacquard", "color": "Azzurro cielo", "pants": 9, "order": 26, "photo": "a/sng-seta-sg26.jpg", "crop": "" },
+    { "c1": "#bf906d", "c2": "#e1c691", "code": "SG-27", "name": "Alba estiva", "type": null, "color": "Cammello", "pants": 1, "order": 27, "photo": "a/sng-seta-SG-27.jpg", "crop": "" },
+    { "c1": "#cbc5c4", "c2": "#263237", "code": "SG-28", "name": "Fantasia d’inverno", "type": null, "color": "Grigio perla", "pants": 1, "order": 28, "photo": "a/sng-seta-SG-28.jpg", "crop": "" },
+    { "c1": "#504b72", "c2": "#f0f0e1", "code": "SG-29", "name": "Viola regale", "type": null, "color": "Blu navy", "pants": 2, "order": 29, "photo": "a/sng-seta-SG-29.jpg", "crop": "" },
+    { "c1": "#779e9a", "c2": "#4a6b67", "code": "SG-30", "name": "Guerra fredda", "type": null, "color": "Grigio cenere", "pants": 2, "order": 30, "photo": "a/sng-seta-SG-30.jpg", "crop": "" },
+    { "c1": "#baa969", "c2": "#7d6f3c", "code": "SG-31", "name": "Borghesia gialla", "type": null, "color": "Corda", "pants": 2, "order": 31, "photo": "a/sng-seta-SG-31.jpg", "crop": "" },
+    { "c1": "#8aa2ae", "c2": "#c3dce6", "code": "SG-32", "name": "Giardino ghiacciato", "type": null, "color": "Carta da zucchero", "pants": 3, "order": 32, "photo": "a/sng-seta-SG-32.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-33", "name": "Stagni di ghiaccio", "type": null, "color": "Grigio argento", "pants": 2, "order": 33, "photo": "a/sng-seta-sg33.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-34", "name": "Fulmini y2k", "type": null, "color": "Grigio perla", "pants": 1, "order": 34, "photo": "a/sng-seta-sg34.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-35", "name": "Jay Z e Kanye West", "type": null, "color": "Beige", "pants": 1, "order": 35, "photo": "a/sng-seta-sg35.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-36", "name": "Blu onirico", "type": null, "color": "Bianco ottico", "pants": 2, "order": 36, "photo": "a/sng-seta-sg36.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-37", "name": "Arcobaleno depression", "type": null, "color": "Beige", "pants": 2, "order": 37, "photo": "a/sng-seta-sg37.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-38", "name": "Carciofo dorato", "type": null, "color": "Burro", "pants": 1, "order": 38, "photo": "a/sng-seta-sg38.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-39", "name": "Camo847", "type": null, "color": "Corda", "pants": 1, "order": 39, "photo": "a/sng-seta-sg39.jpg", "crop": "" },
     { "c1": "#6fc06d", "c2": "#1f6b25", "code": "SG-4", "name": "Seta Verde smeraldo", "type": null, "color": "Verde smeraldo", "pants": 4, "order": 4, "photo": "a/sng-seta-sg4.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-40", "name": "Flowes falling in the dark", "type": null, "color": "Nocciola", "pants": 3, "order": 40, "photo": "a/sng-seta-sg40.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-41", "name": "Secca Marina", "type": null, "color": "Grigio cenere", "pants": 2, "order": 41, "photo": "a/sng-seta-sg41.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-42", "name": "Vulcano rosso", "type": null, "color": "Mattone", "pants": 4, "order": 42, "photo": "a/sng-seta-sg42.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-43", "name": "Camo 121", "type": null, "color": "Corda", "pants": 5, "order": 43, "photo": "a/sng-seta-sg43.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-44", "name": "Green nightmare", "type": null, "color": "Verde oliva", "pants": 2, "order": 44, "photo": "a/sng-seta-sg44.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-45", "name": "Mare magnum", "type": null, "color": "Grigio argento", "pants": 4, "order": 45, "photo": "a/sng-seta-sg45.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-47", "name": "Petrolio e sole", "type": null, "color": "Grigio antracite", "pants": 4, "order": 47, "photo": "a/sng-seta-sg47.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-48", "name": "Sogno d’infanzia", "type": null, "color": "Grigio argento", "pants": 2, "order": 48, "photo": "a/sng-seta-sg48.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-49", "name": "Sogno di gloria", "type": null, "color": "Burro", "pants": 3, "order": 49, "photo": "a/sng-seta-sg49.jpg", "crop": "" },
     { "c1": "#6f80a6", "c2": "#d1c58f", "code": "SG-5", "name": "Seta Avio", "type": null, "color": "Avio", "pants": 2, "order": 5, "photo": "a/sng-seta-sg5.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-50", "name": "Shining woman", "type": null, "color": "Grigio cenere", "pants": 2, "order": 50, "photo": "a/sng-seta-sg50.jpg", "crop": "" },
     { "c1": "#6f9a36", "c2": "#a9c88a", "code": "SG-6", "name": "Seta Verde oliva", "type": null, "color": "Verde oliva", "pants": 9, "order": 6, "photo": "a/sng-seta-sg6.jpg", "crop": "" },
-    { "c1": "", "c2": "", "code": "SG-7", "name": "007", "type": null, "color": "Grigio cenere", "pants": 20, "order": 7, "photo": "a/sng-seta-sg7.jpg", "crop": "" },
+    { "c1": "", "c2": "", "code": "SG-7", "name": "007", "type": null, "color": "Grigio cenere", "pants": 15, "order": 7, "photo": "a/sng-seta-sg7.jpg", "crop": "" },
     { "c1": "", "c2": "", "code": "SG-8", "name": "008", "type": null, "color": "Rosso corallo", "pants": 2, "order": 8, "photo": "a/sng-seta-sg8.jpg", "crop": "" },
-    { "c1": "", "c2": "", "code": "SG-9", "name": "009", "type": null, "color": "Arancio", "pants": 18, "order": 9, "photo": "a/sng-seta-sg9.jpg", "crop": "" }
+    { "c1": "", "c2": "", "code": "SG-9", "name": "009", "type": null, "color": "Arancio", "pants": 17, "order": 9, "photo": "a/sng-seta-sg9.jpg", "crop": "" }
   ],
   "families": [
     { "id": "blu", "views": { "davanti": "davanti-blu", "davanti1": "davanti-blu-sin" }, "chip": "a/sng-cfg-fam-blu.jpg", "name": "Blu", "shades": [
@@ -1328,7 +1394,8 @@ html .cfg-share__hint.off-demo { color: #dcc07c; }
 
 <script type="module" src="a/sng-cfg.js"></script>
 
-</section><div id="shopify-section-template--33186276606297__fase-indietro" class="shopify-section sngx-cfg-fase-indietro"><style>
+
+</section><div id="shopify-section-template--33584657563993__fase-indietro" class="shopify-section sngx-cfg-fase-indietro"><style>
   .cfg__title-t[hidden], .cfg__headprev[hidden] { display: none !important; }
   .cfg__headprev { display: inline-flex; align-items: center; gap: .28em; margin: 0; padding: 0; border: 0; background: none; color: inherit; cursor: pointer;
     font: inherit; letter-spacing: inherit; line-height: inherit; white-space: nowrap; text-align: left; -webkit-tap-highlight-color: transparent; }
