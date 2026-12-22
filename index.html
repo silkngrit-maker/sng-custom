@@ -695,6 +695,17 @@ html .sng-crop__help, html .sng-crop__code, html .sng-crop [data-copy] { display
 }
 /* Anteprima "Invia il tuo pantalone": i tasti di invio si vedono ma non inviano */
 html .cfg-share__hint.off-demo { color: #dcc07c; }
+/* Pulsante "Banca sete" (solo app) */
+.off-banca { position: fixed; left: 50%; top: calc(12px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 990;
+  padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(247,243,222,.22); background: rgba(20,17,13,.7); color: #f0ead2;
+  font: 600 10px/1 Archivo, system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; }
+.off-banca__note { position: fixed; left: 50%; top: calc(46px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 990;
+  padding: 7px 12px; border-radius: 10px; background: rgba(20,17,13,.94); color: #dcc07c; font: 500 12px/1.2 Archivo, sans-serif; white-space: nowrap; }
+.off-banca__note[hidden] { display: none; }
+@media (max-width: 899px) {
+  .off-banca { left: auto; right: 12px; transform: none; padding: 6px 11px; font-size: 9px; }
+  .off-banca__note { left: auto; right: 12px; transform: none; }
+}
 
 </style>
 </head>
@@ -1464,6 +1475,23 @@ html .cfg-share__hint.off-demo { color: #dcc07c; }
     var h = document.getElementById('cfg-dm-hint');
     if (h) { h.textContent = 'Anteprima: qui il pantalone verrebbe inviato con ' + ids[b.id] + '. Nella versione offline l\u2019invio non parte.'; h.classList.add('off-demo'); }
   }, true);
+})();
+
+// Pulsante "Banca sete" (solo nell'app, non sul sito): apre la banca sete su Claude in una nuova finestra. Serve la connessione.
+(function () {
+  var URL_BANCA = 'https://claude.ai/artifact/EXnMhQZCA1WRGy2FakbK4e';
+  var a = document.createElement('a');
+  a.className = 'off-banca'; a.href = URL_BANCA; a.target = '_blank'; a.rel = 'noopener';
+  a.textContent = 'Banca sete';
+  var note = document.createElement('span'); note.className = 'off-banca__note'; note.hidden = true;
+  note.textContent = 'Per aprire la banca sete serve la connessione';
+  a.addEventListener('click', function (e) {
+    if (navigator.onLine) return;
+    e.preventDefault(); note.hidden = false;
+    clearTimeout(a._t); a._t = setTimeout(function () { note.hidden = true; }, 3500);
+  });
+  function add() { document.body.appendChild(a); document.body.appendChild(note); }
+  if (document.body) add(); else document.addEventListener('DOMContentLoaded', add);
 })();
 
 </script>
