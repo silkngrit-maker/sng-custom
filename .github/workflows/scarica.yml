@@ -14,7 +14,7 @@ jobs:
       - name: Scarica
         run: |
           set -e
-          rm -rf raw tmpc && mkdir -p raw tmpc
+          rm -rf raw tmpc && mkdir -p raw/files tmpc
           UA='Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'
           curl -sS -L --compressed -A "$UA" -o raw/page.html -w '%{http_code} %{size_download}\n' https://silkngrit.com/pages/crea-il-tuo-pantalone
           grep -c 'cfg-data' raw/page.html
