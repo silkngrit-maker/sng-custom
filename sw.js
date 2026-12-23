@@ -1,6 +1,6 @@
 // Service worker della versione offline del configuratore S'N'G.
 // Ogni pubblicazione cambia VERSION: il telefono scarica i file nuovi e poi mostra "Nuova versione disponibile".
-const VERSION = '20261223-97f2ea84';
+const VERSION = '20261223-7c487d31';
 const CACHE = 'sng-cfg-' + VERSION;
 const FILES = [
  "./",
